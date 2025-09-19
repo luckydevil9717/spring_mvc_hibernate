@@ -2,10 +2,7 @@ package web.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import web.model.User;
 import web.service.UserService;
 
@@ -31,13 +28,8 @@ public class UserController {
     }
 
     @PostMapping("/update")
-    public String updateUser(@RequestParam("id") Long id,
-                             @RequestParam("name") String name) {
-        User user = service.getUser(id);
-        if (user != null) {
-            user.setName(name);
-            service.saveUser(user);
-        }
+    public String updateUser(@ModelAttribute User user) {
+        service.saveUser(user);
         return "redirect:/users";
     }
 
